@@ -134,6 +134,11 @@ extension Date {
         Calendar.current.startOfDay(for: self)
     }
     
+    static func monthName(from month: Int) -> String {
+        let formatter = DateFormatter()
+        return formatter.monthSymbols[month - 1]
+    }
+
     // Used to generate the mock data for previews
     // Computed property courtesy of ChatGPT
     var randomDateWithinLastThreeMonths: Date {
