@@ -10,9 +10,34 @@
 		67F349412F972DA600EA1927 /* New Calendar App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "New Calendar App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C3AEEF6E2FA8EBF800B52E4B /* Exceptions for "New Calendar App" folder in "New Calendar App" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"Forms and Focus/Extensions/File manager",
+				"Forms and Focus/Form/FormType.swift",
+			);
+			target = 67F349402F972DA600EA1927 /* New Calendar App */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		C324601B2FA917170026A420 /* Exceptions for "New Calendar App" folder in "Copy Bundle Resources" phase from "New Calendar App" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = 67F3493F2F972DA600EA1927 /* Resources */;
+			membershipExceptions = (
+				"Forms and Focus/Form/FormType.swift",
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		67F349432F972DA600EA1927 /* New Calendar App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C3AEEF6E2FA8EBF800B52E4B /* Exceptions for "New Calendar App" folder in "New Calendar App" target */,
+				C324601B2FA917170026A420 /* Exceptions for "New Calendar App" folder in "Copy Bundle Resources" phase from "New Calendar App" target */,
+			);
 			path = "New Calendar App";
 			sourceTree = "<group>";
 		};
