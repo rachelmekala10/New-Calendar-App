@@ -6,6 +6,8 @@
 //
 
 import Foundation
+import Combine
+import SwiftUI
 
 class Store: ObservableObject {
     @Published var contacts: [Contact] = []
@@ -56,3 +58,4 @@ class Store: ObservableObject {
         try? FileManager().saveDocument(contents: jsonString, docName: Contact.fileName)
     }
 }
+
