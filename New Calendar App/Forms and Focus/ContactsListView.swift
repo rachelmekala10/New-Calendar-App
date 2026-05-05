@@ -6,9 +6,69 @@
 //
 import SwiftUI
 
+fileprivate enum ContactFormType: Identifiable, View {
+    case new
+    case update(Contact)
+
+    var id: String {
+        switch self {
+        case .new: return "new"
+        case .update(let contact): return "update-\(contact.id)"
+        }
+    }
+
+    var body: some View {
+        switch self {
+        case .new:
+            ContactFormContainer(mode: .new)
+        case .update(let contact):
+            ContactFormContainer(mode: .edit(contact))
+        }
+    }
+}
+
+fileprivate struct ContactFormContainer: View {
+    enum Mode {
+        case new
+        case edit(Contact)
+    }
+
+    let mode: Mode
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationView {
+            VStack(alignment: .leading, spacing: 16) {
+                switch mode {
+                case .new:
+                    Text("New Contact")
+                        .font(.title)
+                case .edit(let contact):
+                    Text("Edit Contact")
+                        .font(.title)
+                    Text("\(contact.firstName) \(contact.lastName)")
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+            }
+            .padding()
+            .navigationTitle("Contact")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") { dismiss() }
+                }
+            }
+        }
+        .navigationViewStyle(.stack)
+    }
+}
+
 struct ContactsListView: View {
     @EnvironmentObject var store: Store
-    @State private var formType: FormType?
+    @State private var formType: ContactFormType?
     var body: some View {
         NavigationView {
             List {
@@ -45,15 +105,17 @@ struct ContactsListView: View {
                     }
                 }
             }
-            .sheet(item: $formType) { $0 }
+            .sheet(item: $formType) { form in
+                form
+            }
         }
         .navigationViewStyle(.stack)
     }
 }
 
-struct ProfileView_Previews: PreviewProvider {
-    static var previews: some View {
-        ContactsListView()
-            .environmentObject(Store(preview: true))
-    }
-}
+//struct ProfileView_Previews: PreviewProvider {
+  //  static var previews: some View {
+     //   ContactsListView()
+       //     .environmentObject(Store(preview: true))
+   // }
+//}

@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-@main
+
 struct AppEntry: App {
     @StateObject var store = Store()
     var body: some Scene {

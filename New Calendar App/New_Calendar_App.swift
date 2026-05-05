@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-@main
+
 struct New_Calendar_App: App {
 
     var body: some Scene {

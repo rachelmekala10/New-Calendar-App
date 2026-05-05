@@ -90,9 +90,9 @@ struct FormView: View {
     }
 }
 
-struct FormView_Previews: PreviewProvider {
-    static var previews: some View {
-        FormView(viewModel: FormViewModel())
-            .environmentObject(Store())
-    }
-}
+//struct FormView_Previews: PreviewProvider {
+  //  static var previews: some View {
+   //     FormView(viewModel: FormViewModel())
+   //         .environmentObject(Store())
+  //  }
+//}
